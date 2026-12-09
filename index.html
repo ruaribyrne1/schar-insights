@@ -543,7 +543,7 @@ $('sv').addEventListener('pointerup',()=>{$('sv').classList.remove('paused')});
 // Each "why" line is from the Household Panel 2026. To add Schär's own sales proof later,
 // fill "sales" with short lines (e.g. 'Schär sales in Tesco up 12% year on year'); empty, nothing shows.
 const RT={
- tesco:{n:'Tesco',bc:'#00539F',ba:'#EE1C2E',bt:'#FFFFFF',rank:'No.1',rated:'29.7%',yoy:'+3.8%',h:'your coeliac shoppers are schär shoppers',sales:[],
+ tesco:{n:'Tesco',plain:1,bc:'#00539F',ba:'#EE1C2E',bt:'#FFFFFF',rank:'No.1',rated:'29.7%',yoy:'+3.8%',h:'your coeliac shoppers are schär shoppers',sales:[],
   why:[['Coeliacs choose you','42.3% of coeliacs rate Tesco the best store for free from, and you take 38.7% of their gluten-free spend.'],
        ['Schär is their brand','Schär is the No.1 brand for coeliacs (index 147, and growing). Each spends £511 a year on gluten free: 7.4× the average buyer.'],
        ['Range keeps them','64.5% of coeliacs pick a store for its range. More availability, more brands and new products would get them buying more.'],
@@ -566,16 +566,16 @@ const RT={
 let who=null;
 function route(){const k=(location.hash||'').slice(1).toLowerCase().split('-')[0];who=RT[k]||null;const pin=$('pin'),f=$('for');
  if(!who){pin.hidden=true;f.hidden=true;return}
- f.hidden=false;f.innerHTML='<span class="x">Schär <i>×</i> '+esc(who.n)+'</span><span>Prepared for the '+esc(who.n)+' team</span>';f.style.cssText='background:'+who.bc+';color:'+who.bt+';box-shadow:inset 0 -6px 0 '+who.ba;
+ f.hidden=false;f.innerHTML='<span class="x">Schär <i>×</i> '+esc(who.n)+'</span><span>Prepared for the '+esc(who.n)+' team</span>';f.style.cssText=who.plain?'':'background:'+who.bc+';color:'+who.bt+';box-shadow:inset 0 -6px 0 '+who.ba;
  const rows=who.why.map(([a,b])=>`<div class="why"><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('');
  const sales=who.sales.length?`<div class="why sales"><b>Schär in ${esc(who.n)}</b><span>${who.sales.map(esc).join('<br>')}</span></div>`:'';
  pin.hidden=false;pin.innerHTML=`<div class="ph"><div class="mini">DS</div><p><b>Dr Schär Insights</b><span class="pinl">Pinned · for ${esc(who.n)}</span></p></div>
- <div class="media" style="background:var(--red);color:#fff;border-top:12px solid ${who.bc}"><p class="kick" style="color:var(--y)">Schär × ${esc(who.n)} · why Schär sells in ${esc(who.n)}</p><h2 style="color:#fff">${esc(who.h)}</h2>
+ <div class="media" style="background:var(--red);color:#fff;${who.plain?'':'border-top:12px solid '+who.bc}"><p class="kick" style="color:var(--y)">Schär × ${esc(who.n)} · why Schär sells in ${esc(who.n)}</p><h2 style="color:#fff">${esc(who.h)}</h2>
  <div class="card2"><div class="mc" style="background:rgba(255,255,255,.14)"><b>${esc(who.rated)}</b><p>of shoppers rate ${esc(who.n)} best for free from (${esc(who.rank)})</p></div><div class="mc" style="background:rgba(255,255,255,.14)"><b>${esc(who.yoy)}</b><p>gluten-free spend at ${esc(who.n)} vs last year</p></div></div></div>
  <div class="acts"><button class="act cp" aria-label="Copy caption"><svg viewBox="0 0 24 24">${ICON.copy}</svg></button></div>
  <div class="cap">${rows}${sales}<p class="src">Worldpanel by Numerator · Dr Schär PanelVoice GF Survey, April 2026 · Take Home Panel, 52 w/e 22 Feb 2026</p></div>`;
  pin.classList.add('in');
- if(!G.some(g=>g.id==='rt')){G.unshift({id:'rt',n:'Why Schär',s:'',c:who.bc,slides:who.why.map(([a,b],i)=>({k:String(i+1),h:a,l:[b]}))});
+ if(!G.some(g=>g.id==='rt')){G.unshift({id:'rt',n:'Why Schär',s:'',c:who.plain?'#CF003E':who.bc,slides:who.why.map(([a,b],i)=>({k:String(i+1),h:a,l:[b]}))});
   HI.rt='<svg viewBox="0 0 48 48"><path d="M24 40s-14-8-16-17c-1-6 3-11 8-11 4 0 6 2 8 5 2-3 4-5 8-5 5 0 9 5 8 11-2 9-16 17-16 17z" fill="#CF003E" stroke="#3D2B30" stroke-width="2.5" stroke-linejoin="round"/><path d="M15 20q1-3 4-4" stroke="#FBFAF8" stroke-width="2.5" stroke-linecap="round" fill="none"/></svg>';
   drawStories()}}
 {const a=document.querySelector('.av img'),i=$('lkimg');if(a&&i)i.src=a.src}
