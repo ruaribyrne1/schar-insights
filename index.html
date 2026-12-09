@@ -92,7 +92,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .stats p{margin:0;font-size:14px;color:var(--soft)}.stats b{display:block;font-size:20px;color:var(--ink)}
 .bio{grid-column:1/-1;margin:0;font-size:16px}
 .bio b{display:block}
-.for{grid-column:1/-1;margin:0;background:var(--y);color:#3D2B30;border-radius:12px;padding:12px 16px;font-weight:700;font-size:16px}.for[hidden]{display:none}
+.for{grid-column:1/-1;margin:0;background:var(--y);color:#3D2B30;border-radius:12px;padding:12px 16px 16px;font-weight:600;font-size:15px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;align-items:baseline}.for[hidden]{display:none}.for .x{font-family:'Playfair Display',Georgia,serif;font-weight:900;font-size:22px;letter-spacing:-.3px}.for i{font-style:normal;opacity:.7;font-weight:400}.for[hidden]{display:none}
 .why{display:grid;gap:2px;padding:10px 0;border-bottom:1px solid var(--line)}.why:last-of-type{border-bottom:0}.why b{font-size:16px}.why span{font-size:15px;color:var(--soft)}.why.sales b{color:var(--red)}
 .pinl{font-size:13px;color:var(--soft);font-weight:600}
 .how{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--soft)}
@@ -543,22 +543,22 @@ $('sv').addEventListener('pointerup',()=>{$('sv').classList.remove('paused')});
 // Each "why" line is from the Household Panel 2026. To add Schär's own sales proof later,
 // fill "sales" with short lines (e.g. 'Schär sales in Tesco up 12% year on year'); empty, nothing shows.
 const RT={
- tesco:{n:'Tesco',rank:'No.1',rated:'29.7%',yoy:'+3.8%',h:'your coeliac shoppers are schär shoppers',sales:[],
+ tesco:{n:'Tesco',bc:'#00539F',ba:'#EE1C2E',bt:'#FFFFFF',rank:'No.1',rated:'29.7%',yoy:'+3.8%',h:'your coeliac shoppers are schär shoppers',sales:[],
   why:[['Coeliacs choose you','42.3% of coeliacs rate Tesco the best store for free from, and you take 38.7% of their gluten-free spend.'],
        ['Schär is their brand','Schär is the No.1 brand for coeliacs (index 147, and growing). Each spends £511 a year on gluten free: 7.4× the average buyer.'],
        ['Range keeps them','64.5% of coeliacs pick a store for its range. More availability, more brands and new products would get them buying more.'],
        ['Room to win back gluten sensitives','GS spend is slipping at Tesco, yet they rate you level with Sainsbury’s (30.1% vs 29.8%). Schär is their No.2 brand.']]},
- sainsburys:{n:'Sainsbury’s',rank:'No.2',rated:'26.9%',yoy:'+17.6%',h:'schär is growing where you’re growing',sales:[],
+ sainsburys:{n:'Sainsbury’s',bc:'#F06C00',ba:'#7F0442',bt:'#FFFFFF',rank:'No.2',rated:'26.9%',yoy:'+17.6%',h:'schär is growing where you’re growing',sales:[],
   why:[['The fastest grower','Gluten-free spend at Sainsbury’s is up 17.6% — the fastest of the big four.'],
        ['Growth from every group','You’re growing with coeliacs, gluten sensitives and the worried well.'],
        ['So is Schär','The worried well made Schär their No.1 brand this year, and gluten-sensitive Schär buyers are up 89% on 2021.'],
        ['Level with the leader','Gluten sensitives rate you 29.8% vs Tesco’s 30.1%. You take 19.4% of their gluten-free spend and 21.3% of the worried well’s.']]},
- asda:{n:'Asda',rank:'No.3',rated:'10.4%',yoy:'+0.9%',h:'your strongest shoppers are schär’s strongest too',sales:[],
+ asda:{n:'Asda',bc:'#538316',ba:'#78BE20',bt:'#FFFFFF',rank:'No.3',rated:'10.4%',yoy:'+0.9%',h:'your strongest shoppers are schär’s strongest too',sales:[],
   why:[['Coeliacs over-trade with you','Coeliacs spend £511 a year each on gluten free — and Schär is their No.1 brand (index 147).'],
        ['So do the worried well','The worried well over-trade at Asda, and this year they made Schär their No.1 brand and biggest grower.'],
        ['What they want','Coeliacs: availability, more brands, new products. Worried well: clearer pack messaging and more information.'],
        ['Win back gluten sensitives','GS spend is slipping at Asda. The growing light GS group (+17%) wants value, taste and clear free-from signage.']]},
- morrisons:{n:'Morrisons',rank:'No.4',rated:'9.5%',yoy:'+0.5%',h:'gluten sensitives shop with you — and they’re 38% of the spend',sales:[],
+ morrisons:{n:'Morrisons',bc:'#00563F',ba:'#FFD400',bt:'#FFFFFF',rank:'No.4',rated:'9.5%',yoy:'+0.5%',h:'gluten sensitives shop with you — and they’re 38% of the spend',sales:[],
   why:[['Gluten sensitives over-trade with you','They’re now 37.7% of all gluten-free spend, up from 26% in 2021.'],
        ['Heavy buyers, weekly baskets','Heavy GS buyers shop gluten free weekly and spend £371 a year. They want choice, availability and new products.'],
        ['Schär is on the rise with them','Gluten-sensitive Schär buyers are up 89% on 2021; Schär is their No.2 brand.'],
@@ -566,16 +566,16 @@ const RT={
 let who=null;
 function route(){const k=(location.hash||'').slice(1).toLowerCase().split('-')[0];who=RT[k]||null;const pin=$('pin'),f=$('for');
  if(!who){pin.hidden=true;f.hidden=true;return}
- f.hidden=false;f.textContent='Prepared for the '+who.n+' team';
+ f.hidden=false;f.innerHTML='<span class="x">Schär <i>×</i> '+esc(who.n)+'</span><span>Prepared for the '+esc(who.n)+' team</span>';f.style.cssText='background:'+who.bc+';color:'+who.bt+';box-shadow:inset 0 -6px 0 '+who.ba;
  const rows=who.why.map(([a,b])=>`<div class="why"><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('');
  const sales=who.sales.length?`<div class="why sales"><b>Schär in ${esc(who.n)}</b><span>${who.sales.map(esc).join('<br>')}</span></div>`:'';
  pin.hidden=false;pin.innerHTML=`<div class="ph"><div class="mini">DS</div><p><b>Dr Schär Insights</b><span class="pinl">Pinned · for ${esc(who.n)}</span></p></div>
- <div class="media" style="background:var(--red);color:#fff"><p class="kick" style="color:var(--y)">Why Schär sells in ${esc(who.n)}</p><h2 style="color:#fff">${esc(who.h)}</h2>
+ <div class="media" style="background:var(--red);color:#fff;border-top:12px solid ${who.bc}"><p class="kick" style="color:var(--y)">Schär × ${esc(who.n)} · why Schär sells in ${esc(who.n)}</p><h2 style="color:#fff">${esc(who.h)}</h2>
  <div class="card2"><div class="mc" style="background:rgba(255,255,255,.14)"><b>${esc(who.rated)}</b><p>of shoppers rate ${esc(who.n)} best for free from (${esc(who.rank)})</p></div><div class="mc" style="background:rgba(255,255,255,.14)"><b>${esc(who.yoy)}</b><p>gluten-free spend at ${esc(who.n)} vs last year</p></div></div></div>
  <div class="acts"><button class="act cp" aria-label="Copy caption"><svg viewBox="0 0 24 24">${ICON.copy}</svg></button></div>
  <div class="cap">${rows}${sales}<p class="src">Worldpanel by Numerator · Dr Schär PanelVoice GF Survey, April 2026 · Take Home Panel, 52 w/e 22 Feb 2026</p></div>`;
  pin.classList.add('in');
- if(!G.some(g=>g.id==='rt')){G.unshift({id:'rt',n:'Why Schär',s:'',c:'#CF003E',slides:who.why.map(([a,b],i)=>({k:String(i+1),h:a,l:[b]}))});
+ if(!G.some(g=>g.id==='rt')){G.unshift({id:'rt',n:'Why Schär',s:'',c:who.bc,slides:who.why.map(([a,b],i)=>({k:String(i+1),h:a,l:[b]}))});
   HI.rt='<svg viewBox="0 0 48 48"><path d="M24 40s-14-8-16-17c-1-6 3-11 8-11 4 0 6 2 8 5 2-3 4-5 8-5 5 0 9 5 8 11-2 9-16 17-16 17z" fill="#CF003E" stroke="#3D2B30" stroke-width="2.5" stroke-linejoin="round"/><path d="M15 20q1-3 4-4" stroke="#FBFAF8" stroke-width="2.5" stroke-linecap="round" fill="none"/></svg>';
   drawStories()}}
 {const a=document.querySelector('.av img'),i=$('lkimg');if(a&&i)i.src=a.src}
