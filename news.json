@@ -1,9 +1,18 @@
 [
-  {
-    "id": "welcome-2027",
-    "date": "2027-01-05",
-    "title": "welcome to schär insights.",
-    "body": "This is where Paige and the Dr Schär team will share new shopper insights, launches and dates for your diary. New posts appear at the top with a New badge.",
-    "tag": "news"
-  }
+ {
+  "id": "sourdough-society-2026",
+  "date": "2026-12-09",
+  "until": "2027-01-08",
+  "tag": "in store now",
+  "title": "the real sourdough society is live in store.",
+  "body": "Until 8 January, shoppers who buy eligible Schär sourdough products can upload their receipt to collect rewards, from plushies to stickers. Schär is promoting it on Instagram and through food creators, driving shoppers to the bread fixture. Bread is the biggest gluten-free spend: 28% for coeliacs, 31% for gluten sensitives and 33% for heavy gluten-sensitive shoppers.",
+  "idea": "Keep the eligible Schär sourdough lines on shelf and easy to find until 8 January, ideally next to the rest of the gluten-free bread."
+ },
+ {
+  "id": "welcome-2027",
+  "date": "2026-12-08",
+  "title": "welcome to schär insights.",
+  "body": "This is where Paige and the Dr Schär team will share new shopper insights, launches and dates for your diary. New posts appear at the top with a New badge.",
+  "tag": "news"
+ }
 ]
