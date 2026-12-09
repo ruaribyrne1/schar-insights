@@ -202,7 +202,7 @@ a.btn{display:grid;place-items:center;text-decoration:none;color:var(--ink)}
 .newsm{aspect-ratio:auto;min-height:220px;background:var(--y)}
 .igcar{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:0;background:#F4EFE9}
 .igcar>div{flex:0 0 100%;scroll-snap-align:start;display:flex;justify-content:center;padding:10px 0}
-.igcar iframe{width:min(400px,100%);height:640px;border:0;border-radius:12px;background:#fff}
+.igcar iframe{width:min(400px,100%);height:560px;border:0;border-radius:12px;background:#fff}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:var(--ink);color:var(--card);padding:12px 18px;border-radius:12px;font-size:15px;transition:transform .3s;z-index:60}
 .toast.on{transform:translateX(-50%) translateY(0)}
 /* charts */
@@ -671,7 +671,7 @@ route();addEventListener('hashchange',route);
 const IG=['https://www.instagram.com/reel/DgR_bWZF4sK/','https://www.instagram.com/reel/DfzyWEPBJz3/','https://www.instagram.com/reel/DgAnC3bRtJx/','https://www.instagram.com/reel/Dge-O4jzK6b/','https://www.instagram.com/reel/DgpRa7fBRQT/'];
 const ok=IG.map(u=>String(u).match(/instagram\.com\/(p|reel|tv)\/([A-Za-z0-9_-]+)/)).filter(Boolean);
 if(ok.length&&!/claude/.test(location.hostname)){
- $('igcar').innerHTML=ok.map((m,i)=>`<div><iframe src="https://www.instagram.com/${m[1]}/${m[2]}/embed/captioned/" title="Schär Instagram post ${i+1}" loading="lazy" allowtransparency="true" allow="encrypted-media; fullscreen"></iframe></div>`).join('');
+ $('igcar').innerHTML=ok.map((m,i)=>`<div><iframe src="https://www.instagram.com/${m[1]}/${m[2]}/embed/" title="Schär Instagram post ${i+1}" loading="lazy" allowtransparency="true" allow="encrypted-media; fullscreen"></iframe></div>`).join('');
  $('igdots').innerHTML=ok.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('');$('igp').hidden=false;
  const c=$('igcar');c.addEventListener('scroll',()=>{const i=Math.round(c.scrollLeft/c.clientWidth);[...$('igdots').children].forEach((d,j)=>d.classList.toggle('on',j===i))},{passive:true});
  c.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();c.scrollBy({left:(e.key==='ArrowRight'?1:-1)*c.clientWidth,behavior:'smooth'})}});
