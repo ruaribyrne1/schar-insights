@@ -170,6 +170,25 @@ a.btn{display:grid;place-items:center;text-decoration:none;color:var(--ink)}
 .sv-wrap{padding:0}.sv{width:100%;height:100dvh;border-radius:0}
 .chips{top:51px}
 }
+.hlm{background:#3D2B30;color:#FBFAF8;justify-content:flex-start}
+.hlm .hl-top{display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:700}
+.hlm .hl-top b{color:#FFD100}
+.hlm h2{font-size:clamp(24px,6vw,34px);margin:4px 0 2px}
+.hlm h2::after{color:#FFD100}
+.hl-pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;flex:1;min-height:0}
+.hl-c{position:relative;border:0;border-radius:18px;padding:16px;display:flex;flex-direction:column;justify-content:space-between;text-align:left;cursor:pointer;font:inherit;color:#3D2B30;min-height:44px;transition:transform .2s,box-shadow .2s}
+.hl-c:hover:not(:disabled){transform:translateY(-3px);box-shadow:0 10px 24px rgba(0,0,0,.25)}
+.hl-c:nth-child(1){background:#FFD100}.hl-c:nth-child(2){background:#DBC8B7}
+.hl-c .k{font-size:13px;font-weight:700;opacity:.75}.hl-c .t{font:900 clamp(18px,4.6vw,24px)/1.1 'Playfair Display',Georgia,serif}
+.hl-c .v{font:900 clamp(36px,11vw,58px)/1 'Playfair Display',Georgia,serif;opacity:0;transform:translateY(8px);transition:opacity .35s,transform .35s}
+.hl-c.show .v{opacity:1;transform:none}
+.hl-c.win{box-shadow:0 0 0 4px #FFFFFF inset}.hl-c.win::after{content:"higher ✓";position:absolute;top:12px;right:12px;font-size:12px;font-weight:700;background:#3D2B30;color:#fff;border-radius:999px;padding:3px 9px}
+.hl-c.lose{opacity:.6}
+.hl-msg{min-height:48px;font-size:15px;line-height:1.35;margin:0;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.hl-next{min-height:44px;padding:0 18px;border-radius:999px;border:0;background:#CF003E;color:#fff;font:700 15px Cabin,Arial,sans-serif;cursor:pointer;flex:none}
+.hl-dots{display:flex;gap:5px}.hl-dots i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.25)}.hl-dots i.y{background:#FFD100}.hl-dots i.n{background:#CF003E}
+.hl-end{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:12px;flex:1}
+.hl-end .sc{font:900 clamp(70px,22vw,120px)/.9 'Playfair Display',Georgia,serif;color:#FFD100}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:var(--ink);color:var(--card);padding:12px 18px;border-radius:12px;font-size:15px;transition:transform .3s;z-index:60}
 .toast.on{transform:translateX(-50%) translateY(0)}
 /* charts */
@@ -201,6 +220,11 @@ a.btn{display:grid;place-items:center;text-decoration:none;color:var(--ink)}
 <div class="feed" id="feed">
 <article class="post" id="pin" data-t="all" hidden></article>
 
+<article class="post" data-t="all" id="hl">
+<div class="ph"><div class="mini">DS</div><p><b>Dr Schär Insights</b><span>Game · higher or lower</span></p></div>
+<div class="media hlm" id="hlm"></div>
+<div class="cap"><p><b>How well do you know the gluten-free shopper?</b> Eight rounds, all from the 2026 Household Panel. Tap the one you think is higher.</p><p class="tags">#higherorlower #household2026</p></div>
+</article>
 <article class="post" data-t="groups">
 <div class="ph"><div class="mini">DS</div><p><b>Dr Schär Insights</b><span>The headline</span></p></div>
 <div class="media">
@@ -594,6 +618,33 @@ function route(){const k=(location.hash||'').slice(1).toLowerCase().split('-')[0
   drawStories()}}
 {const a=document.querySelector('.av img'),i=$('lkimg');if(a&&i)i.src=a.src}
 route();addEventListener('hashchange',route);
+{
+const R=[
+ {a:['Important to their diet','Pasta','39%',39],b:['Important to their diet','Biscuits','34.7%',34.7],w:'Pasta leads — but biscuits jumped from 20.2% in 2021.'},
+ {a:['Spend per buyer, per year','A coeliac','£511',511],b:['Spend per buyer, per year','A heavy gluten-sensitive buyer','£371',371],w:'Coeliacs spend the most: 7.4× the average buyer.'},
+ {a:['Dietary requirement','Lactose free','8.5%',8.5],b:['Dietary requirement','Gluten free','7.9%',7.9],w:'Surprise: more gluten-free shoppers now avoid lactose than say they’re gluten free.'},
+ {a:['GF spend growth vs last year','Tesco','+3.8%',3.8],b:['GF spend growth vs last year','Sainsbury’s','+17.6%',17.6],w:'Sainsbury’s is the fastest-growing of the big four.'},
+ {a:['Share of gluten-free spend','Gluten sensitives','37.7%',37.7],b:['Share of gluten-free spend','Worried well','26.6%',26.6],w:'Gluten sensitives jumped from 26% of spend in 2021.'},
+ {a:['Important to their diet','Pizzas','24.4%',24.4],b:['Important to their diet','Fresh bread loaves','21.7%',21.7],w:'Pizza nearly doubled from 13.6% in 2021.'},
+ {a:['Shopper behaviour','Coeliacs eating strictly GF','94%',93.6],b:['Shopper behaviour','Worried well who mostly eat anything','81%',81],w:'Coeliacs got even stricter — up from 90% in 2021.'},
+ {a:['GF spend growth vs last year','Sainsbury’s','+17.6%',17.6],b:['GF spend growth vs last year','Ocado','+28%',28],w:'Ocado grew fastest of all, from a smaller base.'}];
+const box=$('hlm');let r=0,score=0,res=[],done=false;
+const dots=()=>'<div class="hl-dots">'+R.map((_,i)=>`<i class="${res[i]===1?'y':res[i]===0?'n':''}"></i>`).join('')+'</div>';
+function card(c,i){return `<button class="hl-c" data-i="${i}"><span class="k">${esc(c[0])}</span><span class="t">${esc(c[1])}</span><span class="v">${esc(c[2])}</span></button>`}
+function round(){done=false;const q=R[r];box.innerHTML=`<div class="hl-top"><span>Round ${r+1} of ${R.length}</span><span>Score <b>${score}</b></span></div><h2>which is higher</h2><div class="hl-pair">${card(q.a,0)}${card(q.b,1)}</div><div class="hl-msg"><span>Tap the one you think is higher</span>${dots()}</div>`;
+ box.querySelectorAll('.hl-c').forEach(b=>b.onclick=()=>pick(+b.dataset.i))}
+function pick(i){if(done)return;done=true;const q=R[r],win=q.a[3]>=q.b[3]?0:1,ok=i===win;if(ok)score++;res[r]=ok?1:0;
+ box.querySelectorAll('.hl-c').forEach((b,k)=>{b.disabled=true;b.classList.add('show',k===win?'win':'lose')});
+ box.querySelector('.hl-top b').textContent=score;
+ const m=box.querySelector('.hl-msg');m.innerHTML=`<span><b>${ok?'Nice!':'Not quite.'}</b> ${esc(q.w)}</span><button class="hl-next">${r<R.length-1?'Next':'See score'}</button>`;box.querySelector('.hl-top').insertAdjacentHTML('beforeend','');
+ m.querySelector('.hl-next').onclick=()=>{r++;r<R.length?round():end()}}
+function end(){const line=score>=7?'You really know the gluten-free shopper.':score>=5?'Solid — a few surprises in there.':'Plenty to discover — the stories have the full picture.';
+ box.innerHTML=`<div class="hl-top"><span>Final score</span>${dots()}</div><div class="hl-end"><p class="sc">${score}/${R.length}</p><h2>${esc(line)}</h2><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="hl-next" id="hlagain">Play again</button><button class="hl-next" id="hlcopy" style="background:#FFD100;color:#3D2B30">Copy my score</button></div></div>`;
+ $('hlagain').onclick=()=>{r=0;score=0;res=[];round()};
+ $('hlcopy').onclick=async()=>{try{await navigator.clipboard.writeText('I scored '+score+'/'+R.length+' on Dr Schär’s gluten-free shopper game — ruaribyrne1.github.io/schar-insights');toast('Score copied')}catch(e){toast('Copy not available here')}}}
+round();
+}
+
 const CONTACT={name:'Paige Woods',first:'Paige',org:'Dr Schär',email:''};
 const PERSON=((location.hash||'').slice(1).toLowerCase().split('-').slice(1).join(' ').replace(/\b[a-z]/g,c=>c.toUpperCase())).slice(0,40);
 const QA=[
